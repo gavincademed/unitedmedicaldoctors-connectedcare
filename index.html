@@ -698,6 +698,67 @@ font-family:var(--sa);background:var(--bg);color:var(--d);position:relative;box-
   .mp .cp-c2{font-size:10px}
   .mp .cp-c5{font-size:9.5px}
 }
+
+/* ===== Calculator v2 : INPUTS / OUTPUTS ===== */
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px);align-items:start;margin-top:22px}
+.c2-card{background:#fff;border:1px solid rgba(20,40,70,.07);border-radius:24px;padding:clamp(22px,2.6vw,38px);box-shadow:0 24px 60px -34px rgba(11,26,43,.30)}
+.c2-badge{display:inline-block;font-family:var(--mo);font-size:11px;font-weight:600;letter-spacing:.16em;color:#fff;background:#5C7E9F;padding:7px 13px;border-radius:8px;text-transform:uppercase;margin-bottom:18px}
+.c2-h{font-family:var(--sa);font-weight:700;font-size:clamp(21px,2.3vw,29px);color:#0E1E32;letter-spacing:-.01em;margin:0 0 20px;line-height:1.1}
+.c2-rule{height:1px;background:rgba(20,40,70,.09);margin:0 0 22px}
+.c2-sec{margin-bottom:24px}
+.c2-sec:last-child{margin-bottom:0}
+.c2-sechd{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.c2-secn{font-family:var(--mo);font-size:12px;font-weight:600;color:var(--c);background:#E9F1F8;border-radius:7px;padding:4px 8px;letter-spacing:.03em;line-height:1}
+.c2-sect{font-family:var(--sa);font-weight:700;font-size:17px;color:#16273D}
+.c2-sl{margin-bottom:22px}
+.c2-sl:last-child{margin-bottom:0}
+.c2-sltop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px;gap:12px}
+.c2-sllab{font-family:var(--sa);font-size:15px;font-weight:500;color:#41546B}
+.c2-slval{font-family:var(--mo);font-size:22px;font-weight:600;color:var(--c);white-space:nowrap;letter-spacing:-.01em}
+.c2-track{position:relative;padding:2px 0}
+.c2 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;outline:none;margin:0;cursor:pointer;background:#E3E8EE}
+.c2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(var(--c),var(--c)) center/2px 9px no-repeat,#fff;box-shadow:0 0 0 4px #fff,0 1px 7px rgba(11,26,43,.30),inset 0 0 0 2px var(--c);cursor:pointer;transition:transform .12s ease}
+.c2 input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+.c2 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--c);box-shadow:0 0 0 4px #fff,0 1px 7px rgba(11,26,43,.30);cursor:pointer}
+.c2-marks{position:relative;height:15px;margin-top:9px}
+.c2-mk{position:absolute;top:0;transform:translateX(-50%);font-family:var(--mo);font-size:10.5px;letter-spacing:.04em;color:var(--c);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:4px}
+.c2-mk::before{content:"";width:2px;height:6px;border-radius:2px;background:var(--c-warm)}
+.c2-mk.solo{position:static;transform:none;flex-direction:row;color:var(--c);font-weight:600}
+.c2-mk.solo::before{display:none}
+.c2-mix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c2-chk{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(20,40,70,.12);border-radius:14px;padding:15px 16px;cursor:pointer;user-select:none;transition:border-color .15s ease,background .15s ease}
+.c2-chk[data-on="1"]{border-color:var(--c);background:rgba(42,114,176,.05)}
+.c2-box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid rgba(20,40,70,.22);background:#fff;display:flex;align-items:center;justify-content:center;transition:all .15s ease}
+.c2-chk[data-on="1"] .c2-box{background:var(--c);border-color:var(--c)}
+.c2-box svg{width:14px;height:14px;opacity:0;transition:opacity .15s ease}
+.c2-chk[data-on="1"] .c2-box svg{opacity:1}
+.c2-cl1{display:block;font-family:var(--sa);font-weight:700;font-size:15px;color:#16273D;line-height:1.15}
+.c2-cl2{display:block;font-family:var(--mo);font-size:10.5px;letter-spacing:.06em;color:var(--lg);text-transform:uppercase;margin-top:3px}
+.c2-help{font-family:var(--sa);font-size:14px;color:#7A8694;line-height:1.5;margin-top:16px}
+.c2-rates{background:#F1EBE1;border-radius:16px;padding:18px 20px;margin-top:24px;font-family:var(--mo);font-size:12.5px;letter-spacing:.02em;color:#5A6B7E;line-height:1.7}
+.c2-rates b{display:block;color:#16273D;font-weight:600;letter-spacing:.08em;margin-bottom:8px;font-size:12px}
+.c2-out{display:flex;flex-direction:column;gap:14px}
+.c2-o{border-radius:18px;padding:26px 24px;text-align:center}
+.c2-o1{background:#F1EBE1}
+.c2-o1 .c2-on{font-family:var(--mo);font-weight:700;color:var(--c);font-size:clamp(40px,5.5vw,58px);line-height:1;letter-spacing:-.02em}
+.c2-o1 .c2-ol{font-family:var(--mo);font-size:12px;letter-spacing:.14em;color:#41546B;text-transform:uppercase;margin-top:10px}
+.c2-o2{background:linear-gradient(112deg,#0A1A2D 0%,#163A5E 46%,#2C6CA8 100%);box-shadow:0 26px 64px -30px rgba(20,60,100,.6)}
+.c2-o2 .c2-on{font-family:var(--mo);font-weight:700;color:#fff;font-size:clamp(54px,7.5vw,82px);line-height:1;letter-spacing:-.03em}
+.c2-o2 .c2-ol{font-family:var(--mo);font-size:13px;letter-spacing:.14em;color:rgba(255,255,255,.78);text-transform:uppercase;margin-top:12px}
+.c2-o2 .c2-os{font-family:var(--sa);font-size:14px;color:rgba(255,255,255,.62);margin-top:8px}
+.c2-o3{background:#13243B}
+.c2-o3 .c2-on{font-family:var(--mo);font-weight:700;color:var(--c-vivid);font-size:clamp(38px,5vw,52px);line-height:1;letter-spacing:-.02em}
+.c2-o3 .c2-ol{font-family:var(--mo);font-size:12px;letter-spacing:.14em;color:#8A97A6;text-transform:uppercase;margin-top:10px}
+.c2-fine{font-family:var(--mo);font-size:11px;letter-spacing:.02em;color:#9AA6B2;line-height:1.6;margin-top:18px}
+@media(max-width:920px){.c2{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){
+  .c2-card{padding:22px 18px;border-radius:18px}
+  .c2-h{font-size:20px}
+  .c2-sllab{font-size:13.5px}
+  .c2-slval{font-size:19px}
+  .c2-mix{grid-template-columns:1fr}
+  .c2-o2 .c2-on{font-size:clamp(46px,13vw,62px)}
+}
 </style>
 
 <div class="blob"></div>
@@ -714,28 +775,48 @@ font-family:var(--sa);background:var(--bg);color:var(--d);position:relative;box-
 
 <!-- 09 RUN YOUR NUMBERS (calculator) -->
 <section id="mp-calc" class="sct"><div class="wrap"><div class="r"><span class="num">01</span></div><div class="r" data-d="0.08"><span class="lbl lbl-c">RUN YOUR NUMBERS</span></div><div class="r" data-d="0.14"><h2 class="h2">What this could look like<br><span class="ac">for your panel.</span></h2></div>
-<div class="r" data-d="0.32"><div class="calc">
-<div class="calc-head"><div class="ce">Run Your Numbers</div><h3>What this could look like <span class="ac">for your panel.</span></h3><div class="cd">Move the sliders to model your own panel. Industry-average marks are shown on each. Revenue reflects per-patient-per-month reimbursement, with dual-enrolled patients at the higher end.</div></div>
-<div class="calc-grid">
-<div class="calc-sliders">
-<label class="sl"><div class="sl-top"><span class="sl-lab">Total patients in panel</span><span class="sl-val" id="cv-total">5,000</span></div><div class="sl-track"><input type="range" id="cs-total" min="100" max="30000" step="100" value="5000"></div></label>
-<label class="sl"><div class="sl-top"><span class="sl-lab">Eligible insurance patients</span><span class="sl-val" id="cv-elig">40%</span></div><div class="sl-track"><input type="range" id="cs-elig" min="0" max="100" step="1" value="40"><div class="sl-marks"><span class="sl-avg" id="ma-elig">avg 40%</span></div></div></label>
-<label class="sl"><div class="sl-top"><span class="sl-lab">Chronic patients</span><span class="sl-val" id="cv-chron">85%</span></div><div class="sl-track"><input type="range" id="cs-chron" min="0" max="100" step="1" value="85"><div class="sl-marks"><span class="sl-avg" id="ma-chron">avg 85%</span></div></div></label>
-<label class="sl"><div class="sl-top"><span class="sl-lab">Acceptance rate</span><span class="sl-val" id="cv-acc">50%</span></div><div class="sl-track"><input type="range" id="cs-acc" min="0" max="100" step="1" value="50"><div class="sl-marks"><span class="sl-avg" id="ma-acc">avg 50%</span></div></div></label>
-<label class="sl"><div class="sl-top"><span class="sl-lab">Dual enrollment</span><span class="sl-val" id="cv-dual">80%</span></div><div class="sl-track"><input type="range" id="cs-dual" min="0" max="100" step="1" value="80"><div class="sl-marks"><span class="sl-avg" id="ma-dual">avg 80%</span></div></div></label>
+<div class="r" data-d="0.3"><div class="c2">
+
+<div class="c2-card">
+<span class="c2-badge">Inputs</span>
+<div class="c2-h">Practice and Program Assumptions</div>
+<div class="c2-rule"></div>
+
+<div class="c2-sec">
+<div class="c2-sechd"><span class="c2-secn">01</span><span class="c2-sect">Eligibility</span></div>
+<div class="c2-sl"><div class="c2-sltop"><span class="c2-sllab">Active patients in panel</span><span class="c2-slval" id="cv-total">5,000</span></div><div class="c2-track"><input type="range" id="cs-total" min="100" max="30000" step="100" value="5000"></div></div>
+<div class="c2-sl"><div class="c2-sltop"><span class="c2-sllab">% insurance covered</span><span class="c2-slval" id="cv-ins">40%</span></div><div class="c2-track"><input type="range" id="cs-ins" min="0" max="100" step="1" value="40"></div><div class="c2-marks"><span class="c2-mk solo">Industry avg 40%</span></div></div>
+<div class="c2-sl"><div class="c2-sltop"><span class="c2-sllab">% with chronic conditions</span><span class="c2-slval" id="cv-chron">85%</span></div><div class="c2-track"><input type="range" id="cs-chron" min="0" max="100" step="1" value="85"></div><div class="c2-marks"><span class="c2-mk solo">Industry avg 85%</span></div></div>
 </div>
-<div class="calc-out">
-<div class="co-funnel">
-<div class="co-row"><span>Eligible insurance</span><span class="v" id="co-elig">2,000</span></div>
-<div class="co-row"><span>Of those, chronic</span><span class="v" id="co-chron">1,700</span></div>
-<div class="co-row enr"><span>Enrolled patients</span><span class="v" id="co-enr">850</span></div>
+
+<div class="c2-sec">
+<div class="c2-sechd"><span class="c2-secn">02</span><span class="c2-sect">Participation</span></div>
+<div class="c2-sl"><div class="c2-sltop"><span class="c2-sllab">Participation rate</span><span class="c2-slval" id="cv-part">30%</span></div><div class="c2-track"><input type="range" id="cs-part" min="0" max="100" step="1" value="30"></div><div class="c2-marks"><span class="c2-mk" style="left:5%">In house avg 5%</span><span class="c2-mk" style="left:39%">CADE model 39%</span></div></div>
 </div>
-<div class="co-big"><span class="k">Monthly Revenue</span><span class="num" id="co-mo">$215,560</span><span class="sub">Across all enrolled patients</span></div>
-<div class="co-big annual"><span class="k">Annual Projection</span><span class="num" id="co-yr">$2.59M</span><span class="sub">Monthly &times; 12</span></div>
-<div class="co-split" id="co-detail">680 dual-enrolled at $297/mo &middot; 170 at $160/mo</div>
+
+<div class="c2-sec">
+<div class="c2-sechd"><span class="c2-secn">03</span><span class="c2-sect">Program Mix</span></div>
+<div class="c2-mix">
+<div class="c2-chk" id="ck-rpm" data-on="1"><span class="c2-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="c2-cl1">RPM / RTM</span><span class="c2-cl2">Remote Monitoring</span></span></div>
+<div class="c2-chk" id="ck-ccm" data-on="1"><span class="c2-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="c2-cl1">CCM / PCM</span><span class="c2-cl2">Care Management</span></span></div>
 </div>
+<div class="c2-help">Each enrolled program reflects 40 minutes of care per patient per month. Enrolling both stacks RPM and CCM reimbursement.</div>
 </div>
-<div class="calc-fine">Modeled estimate for illustration only. Figures are not a guarantee of revenue and depend on enrollment, eligibility, documentation, and final CMS allowables. Per-patient-per-month range reflects stacked program reimbursement; dual-enrolled patients reach the higher end.</div>
+
+<div class="c2-rates"><b>2025 CMS Rates &middot; Per Patient / Month</b>RPM 99454 Device: $43 &middot; 99457 / 99458: $48 / $39<br>CCM 99490 / 99439: $63 / $47 (per 20 min)</div>
+</div>
+
+<div class="c2-card">
+<span class="c2-badge">Outputs</span>
+<div class="c2-h">Projected Revenue</div>
+<div class="c2-out">
+<div class="c2-o c2-o1"><div class="c2-on" id="co-enr">510</div><div class="c2-ol">Patients Enrolled</div></div>
+<div class="c2-o c2-o2"><div class="c2-on" id="co-mo">$122K</div><div class="c2-ol">Practice Monthly Revenue</div><div class="c2-os" id="co-yr">$1.5M annually</div></div>
+<div class="c2-o c2-o3"><div class="c2-on" id="co-ppy">$2,880</div><div class="c2-ol">Per Enrolled Patient / Year</div></div>
+</div>
+<div class="c2-fine">Projections are estimates based on stated assumptions and do not guarantee results. Figures are illustrative, for demonstration only.</div>
+</div>
+
 </div></div>
 </div></section>
 
@@ -948,34 +1029,34 @@ var ctTeam=[['Stefanie Maier','Director','https://imagedelivery.net/IImSqGpRtERo
 document.getElementById('mp-cs-team').innerHTML=rosterH(csTeam);
 document.getElementById('mp-ct-team').innerHTML=rosterH(ctTeam);
 
-/* ROI CALCULATOR */
+/* ROI CALCULATOR v2 */
 (function(){
-  var PMPM_DUAL=297, PMPM_STD=160;
   var el=function(id){return document.getElementById(id);};
-  var S={total:el('cs-total'),elig:el('cs-elig'),chron:el('cs-chron'),acc:el('cs-acc'),dual:el('cs-dual')};
+  var S={total:el('cs-total'),ins:el('cs-ins'),chron:el('cs-chron'),part:el('cs-part')};
   if(!S.total)return;
+  var prog={rpm:true,ccm:true};
+  var RPM=130, CCM=110; /* 2025 CMS itemized PMPM: RPM 43+48+39, CCM 63+47 */
   var nf=function(n){return Math.round(n).toLocaleString('en-US');};
-  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
-  var big=function(n){if(n>=1e6)return '$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';if(n>=1e3)return '$'+(n/1e3).toFixed(0)+'K';return '$'+Math.round(n);};
-  var mark=function(mid,val){var m=el(mid);if(m)m.style.left=val+'%';};
-  mark('ma-elig',40);mark('ma-chron',85);mark('ma-acc',50);mark('ma-dual',80);
+  var kfmt=function(n){if(n>=1e6)return '$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';if(n>=1e3)return '$'+Math.round(n/1e3)+'K';return '$'+Math.round(n);};
+  var mfmt=function(n){if(n>=1e6)return '$'+(n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e3)return '$'+Math.round(n/1e3)+'K';return '$'+Math.round(n);};
+  function fill(input){var min=+input.min,max=+input.max,v=+input.value,p=(v-min)/(max-min)*100;input.style.background='linear-gradient(90deg,#2A72B0 0%,#2A72B0 '+p+'%,#E3E8EE '+p+'%,#E3E8EE 100%)';}
   function calc(){
-    var total=+S.total.value, elig=+S.elig.value/100, chron=+S.chron.value/100, acc=+S.acc.value/100, dual=+S.dual.value/100;
+    var total=+S.total.value, ins=+S.ins.value/100, chron=+S.chron.value/100, part=+S.part.value/100;
     el('cv-total').textContent=nf(total);
-    el('cv-elig').textContent=S.elig.value+'%';
+    el('cv-ins').textContent=S.ins.value+'%';
     el('cv-chron').textContent=S.chron.value+'%';
-    el('cv-acc').textContent=S.acc.value+'%';
-    el('cv-dual').textContent=S.dual.value+'%';
-    var eligN=total*elig, chronN=eligN*chron, enrN=chronN*acc;
-    var dualN=enrN*dual, stdN=enrN-dualN;
-    var mo=dualN*PMPM_DUAL+stdN*PMPM_STD, yr=mo*12;
-    el('co-elig').textContent=nf(eligN);
-    el('co-chron').textContent=nf(chronN);
-    el('co-enr').textContent=nf(enrN);
-    el('co-mo').textContent=money(mo);
-    el('co-yr').textContent=big(yr);
-    el('co-detail').innerHTML=nf(dualN)+' dual-enrolled at $297/mo &middot; '+nf(stdN)+' at $160/mo';
+    el('cv-part').textContent=S.part.value+'%';
+    Object.keys(S).forEach(function(k){fill(S[k]);});
+    var enr=Math.round(total*ins*chron*part);
+    var pmpm=(prog.rpm?RPM:0)+(prog.ccm?CCM:0);
+    var mo=enr*pmpm, yr=mo*12, ppy=pmpm*12;
+    el('co-enr').textContent=nf(enr);
+    el('co-mo').textContent=kfmt(mo);
+    el('co-yr').textContent=mfmt(yr)+' annually';
+    el('co-ppy').textContent='$'+nf(ppy);
   }
+  function toggle(id,key){var c=el(id);c.addEventListener('click',function(){prog[key]=!prog[key];c.setAttribute('data-on',prog[key]?'1':'0');calc();});}
+  toggle('ck-rpm','rpm');toggle('ck-ccm','ccm');
   Object.keys(S).forEach(function(k){S[k].addEventListener('input',calc);});
   calc();
 })();
